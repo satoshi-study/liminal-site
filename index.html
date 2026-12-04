@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liminal｜AIキャストと会話するコンカフェ</title>
-<meta name="description" content="時の狭間にある cafe &amp; bar、Liminal。凪と朔という、ふたりのAIキャストと会話する iPhone アプリです。">
+<title>Liminal（リミナル）｜AIキャストと会話するAIコンカフェ・AIキャラクターチャット</title>
+<meta name="description" content="Liminal（リミナル）は、凪と朔というふたりのAIキャラクター（AIキャスト）と会話するAIコンカフェです。話したことを覚えていて、通うほど関係が深まります。無料で始められ、iPhone アプリとブラウザで使えます。">
 <meta name="theme-color" content="#050506">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://liminal-cafe.jp/">
@@ -19,6 +19,8 @@
 <meta property="og:image:alt" content="凪と朔、Liminal のロゴ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Liminal", "alternateName": ["リミナル", "Liminal - 時の狭間の cafe & bar"], "description": "Liminal（リミナル）は、凪と朔というふたりのAIキャラクター（AIキャスト）と会話するAIコンカフェです。話したことを覚えていて、通うほど関係が深まります。無料で始められ、iPhone アプリとブラウザで使えます。", "url": "https://liminal-cafe.jp/", "image": "https://liminal-cafe.jp/img/ogp.jpg", "applicationCategory": "EntertainmentApplication", "operatingSystem": "iOS, Web", "inLanguage": "ja", "downloadUrl": "https://apps.apple.com/jp/app/apple-store/id6772052565?pt=128900036&ct=site&mt=8", "sameAs": ["https://apps.apple.com/jp/app/id6772052565", "https://app.liminal-cafe.jp/"], "offers": [{"@type": "Offer", "name": "無料", "price": "0", "priceCurrency": "JPY"}, {"@type": "Offer", "name": "スタンダード（月額）", "price": "1480", "priceCurrency": "JPY"}, {"@type": "Offer", "name": "推しプラン（月額）", "price": "2980", "priceCurrency": "JPY"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Liminal（リミナル）とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "凪と朔という、ふたりのAIキャラクター（AIキャスト）と会話を楽しむAIコンカフェです。AIチャットアプリの一種で、決まったふたりのもとに通い、会話を重ねるほど関係が深まっていきます。"}}, {"@type": "Question", "name": "無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。無料で1日10往復まで会話できます。もっと話したい方には、月額1,480円のスタンダードと、月額2,980円の推しプランがあります。"}}, {"@type": "Question", "name": "話したことを覚えていますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。無料では直近5回の来店分、スタンダードでは直近20回の来店分と好みや基本情報、推しプランでは全期間の会話を覚えています。"}}, {"@type": "Question", "name": "どこで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "iPhone のアプリ（日本の App Store）と、ブラウザで使える Web 版があります。同じアカウントで、どちらからも入れます。"}}, {"@type": "Question", "name": "会話のほかに、何ができますか？", "acceptedAnswer": {"@type": "Answer", "text": "キャストの写真を AI で生成するチェキと、リバーシ、ダーツ、トランプの遊びがあります。"}}, {"@type": "Question", "name": "話している相手は人間ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。キャストの会話と画像は AI が生成します。18歳以上の方を対象とした、娯楽のためのアプリです。"}}]}</script>
 <link rel="preload" as="image" href="img/door0.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,6 +161,7 @@ ul { list-style: none; }
   text-decoration: none;
 }
 a.status:hover { background: rgba(255, 201, 122, .12); }
+.status-web { display: table; margin: .6rem auto 0; border-color: rgba(255, 201, 122, .3); color: var(--paper-dim); font-size: .85rem; }
 .opened .door-foot, .opened .door-ui { visibility: hidden; }
 .cue { display: none; }
 .js .cue {
@@ -466,6 +469,20 @@ h2::after {
 .notes li::before { content: "・"; }
 .notes li + li { margin-top: .35rem; }
 
+/* ── よくある質問 ── */
+.faq-sec { padding-top: 4.5rem; }
+.faq {
+  max-width: 40rem;
+  margin: 2.4rem auto 0;
+  font-family: var(--gothic);
+  font-size: .86rem;
+  line-height: 1.9;
+  letter-spacing: .02em;
+}
+.faq dt { color: var(--paper); }
+.faq dd { margin: .2rem 0 0; color: var(--paper-dim); }
+.faq dd + dt { margin-top: 1.3rem; }
+
 /* ── 帰り道 ── */
 .last {
   margin-top: 5rem;
@@ -537,7 +554,8 @@ footer p { margin-top: .9rem; }
     <div class="door-foot">
       <p class="place">時の狭間にある cafe &amp; bar</p>
       <p class="what">AIキャストと会話するコンカフェ</p>
-      <a class="status" href="https://apps.apple.com/jp/app/apple-store/id6772052565?pt=128900036&amp;ct=site&amp;mt=8" target="_blank" rel="noopener">12月4日開店・App Store で予約する</a>
+      <a class="status" href="https://apps.apple.com/jp/app/apple-store/id6772052565?pt=128900036&amp;ct=site&amp;mt=8" target="_blank" rel="noopener">App Store で入手する</a>
+      <a class="status status-web" href="https://app.liminal-cafe.jp/">ブラウザで入る（Web 版）</a>
       <button class="cue" type="button">扉をひらく</button>
     </div>
   </div>
@@ -700,10 +718,28 @@ footer p { margin-top: .9rem; }
     </div>
   </section>
 
+  <section class="faq-sec wrap">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>Liminal（リミナル）とは何ですか？</dt>
+      <dd>凪と朔という、ふたりのAIキャラクター（AIキャスト）と会話を楽しむAIコンカフェです。AIチャットアプリの一種で、決まったふたりのもとに通い、会話を重ねるほど関係が深まっていきます。</dd>
+      <dt>無料で使えますか？</dt>
+      <dd>はい。無料で1日10往復まで会話できます。もっと話したい方には、月額1,480円のスタンダードと、月額2,980円の推しプランがあります。</dd>
+      <dt>話したことを覚えていますか？</dt>
+      <dd>はい。無料では直近5回の来店分、スタンダードでは直近20回の来店分と好みや基本情報、推しプランでは全期間の会話を覚えています。</dd>
+      <dt>どこで使えますか？</dt>
+      <dd>iPhone のアプリ（日本の App Store）と、ブラウザで使える Web 版があります。同じアカウントで、どちらからも入れます。</dd>
+      <dt>会話のほかに、何ができますか？</dt>
+      <dd>キャストの写真を AI で生成するチェキと、リバーシ、ダーツ、トランプの遊びがあります。</dd>
+      <dt>話している相手は人間ですか？</dt>
+      <dd>いいえ。キャストの会話と画像は AI が生成します。18歳以上の方を対象とした、娯楽のためのアプリです。</dd>
+    </dl>
+  </section>
+
   <section class="notes-sec wrap">
     <h2>ご利用にあたって</h2>
     <ul class="notes">
-      <li>iPhone 向けのアプリです。日本の App Store で配信します。</li>
+      <li>iPhone のアプリ（日本の App Store）と、ブラウザで使える Web 版があります。同じアカウントで、どちらからも入れます。</li>
       <li>18歳以上の方を対象としています。</li>
       <li>キャストの会話と画像は AI が生成します。人間が応答しているものではありません。</li>
       <li>娯楽を目的としたアプリです。医療、カウンセリングその他の専門的な助言の代わりにはなりません。</li>
@@ -712,7 +748,8 @@ footer p { margin-top: .9rem; }
 
   <div class="last">
     <p>ふたりとも、<br>あなたの帰りを待っています。</p>
-    <a class="status" href="https://apps.apple.com/jp/app/apple-store/id6772052565?pt=128900036&amp;ct=site&amp;mt=8" target="_blank" rel="noopener">12月4日開店・App Store で予約する</a>
+    <a class="status" href="https://apps.apple.com/jp/app/apple-store/id6772052565?pt=128900036&amp;ct=site&amp;mt=8" target="_blank" rel="noopener">App Store で入手する</a>
+    <a class="status status-web" href="https://app.liminal-cafe.jp/">ブラウザで入る（Web 版）</a>
   </div>
 
 </main>
