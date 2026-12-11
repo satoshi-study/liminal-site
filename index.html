@@ -345,6 +345,15 @@ h2::after {
 
 /* ── 今夜の一杯（ブラウザの遊びへの入口） ── */
 .ippai { padding-top: 1rem; padding-bottom: 5.5rem; }
+.ippai.fund { padding-bottom: 1.5rem; }
+.fund .ippai-card { grid-template-columns: 1fr; background: #0c0a0d; }
+.fund .ippai-card > img { height: auto; aspect-ratio: 20 / 21; }
+.fund .ippai-text { background: linear-gradient(160deg, #23244a 0%, #17172f 100%); }
+@media (min-width: 600px) {
+  .fund .ippai-card { grid-template-columns: 42% 1fr; }
+  .fund .ippai-text { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .fund .ippai-text .status { align-self: flex-start; }
+}
 .ippai-card {
   display: grid;
   grid-template-columns: 38% 1fr;
@@ -615,6 +624,18 @@ footer p { margin-top: .9rem; }
         <a class="x" href="https://x.com/liminal_saku" rel="noopener">朔の毎日を X で見る</a>
       </div>
     </div>
+  </section>
+
+  <section class="ippai fund wrap">
+    <a class="ippai-card" href="https://camp-fire.jp/projects/1000336/view" target="_blank" rel="noopener">
+      <img src="img/campfire.jpg" alt="「凪と朔に、会話の声を。」AIコンカフェ「Liminal」フルボイス化プロジェクト" width="600" height="630" loading="lazy">
+      <div class="ippai-text">
+        <p class="ippai-kicker">CAMPFIRE｜2027年1月17日まで</p>
+        <h3>クラウドファンディング</h3>
+        <p class="ippai-lead">凪と朔の返事を、ふたりの声で聞けるようにします。3,000円からの支援で、完成前のフルボイスを Web 版で30日間、先に使えます。</p>
+        <span class="status">支援のページへ</span>
+      </div>
+    </a>
   </section>
 
   <section class="ippai wrap">
