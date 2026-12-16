@@ -25,3 +25,13 @@ const IN_APP = /Twitter|Instagram|FBAN|FBAV|Line\/|TikTok|BytedanceWebview/;
 export function isInAppBrowser(ua) {
   return typeof ua === 'string' && IN_APP.test(ua);
 }
+
+// 回数を数える先の URL。base が https:// でなければ数えない（空＝切）。
+// 送るのは「何をしたか」と、リンクの ?from=… の印だけ。答え・キャスト・端末の情報は送らない
+export function countUrl(base, event, search) {
+  if (typeof base !== 'string' || !base.startsWith('https://')) return '';
+  const q = new URLSearchParams({e: event});
+  const from = new URLSearchParams(search).get('from') || '';
+  if (/^[a-z0-9_]{1,20}$/.test(from)) q.set('from', from);
+  return base + '?' + q.toString();
+}

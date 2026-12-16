@@ -1,6 +1,6 @@
 // 今夜の一杯：扉 → 席 → 五つの問い → 一杯 → おわり
 // 画面の文字はすべて data.json から取る。台詞をここに書かない。
-import {pick, isInAppBrowser} from './logic.js';
+import {pick, isInAppBrowser, countUrl} from './logic.js';
 
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -18,6 +18,19 @@ const visited = new Set();   // 迎えの一言を聞いたキャスト
 const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
 const SITE = 'https://liminal-cafe.jp/ippai/';
 const LONG_PRESS = '長押しで保存';   // data.json に鍵が無いので、ここに一つだけ持つ
+
+// ── 回数 ───────────────────────────────────────────
+// 一度開いたあいだに、それぞれ一回だけ数える（「もう一杯」では増えない）。data.ui.count_url が空なら何も送らない。
+// 失敗しても遊びは止めない
+const counted = new Set();
+function count(event) {
+  if (counted.has(event)) return;
+  counted.add(event);
+  try {
+    const url = countUrl(data.ui.count_url, event, location.search);
+    if (url && navigator.sendBeacon) navigator.sendBeacon(url);
+  } catch (e) {}
+}
 
 // ── 声 ─────────────────────────────────────────────
 // 一つの <audio> を使い回す。扉の一押しで鳴らせる状態にしておく（iOS は最初の操作の中で一度鳴らす必要がある）
@@ -286,6 +299,11 @@ function prepareResult(cast, drink) {
   $('r-name').textContent = drink.name;
   $('r-line').textContent = drink.line;
   $('r-close').textContent = c.close.text;
+  $('r-guest').textContent = c.talk.guest;
+  $('r-reply').textContent = c.talk.reply;
+  $('r-face').src = document.querySelector('.seat-btn.' + cast + ' img').src;
+  const go = $('r-status');
+  if (go.tagName === 'A') go.textContent = fmt(ui.store_btn, {cast: c.name});
   $('other').textContent = fmt(ui.other_seat, {cast: data.casts[other].name});
   for (const el of document.querySelectorAll('#result .rv')) el.classList.remove('on');
   $('result').scrollTop = 0;
@@ -305,7 +323,7 @@ if (HAS_IO) {
     endInView = es[es.length - 1].isIntersecting;
     if (endInView) moreWanted = false;
     syncMore();
-  }, {root: $('result'), threshold: 0.5}).observe($('r-btns'));
+  }, {root: $('result'), threshold: 0.5}).observe($('r-store'));
 }
 
 // ── 結果を見せる ───────────────────────────────────
@@ -398,12 +416,21 @@ function closeView() {
 function viewClosed() { $('save').focus({preventScroll: true}); }
 $('saveview').addEventListener('close', viewClosed);
 
+// 声を待たずに下へ送った人には、おわりの段をすぐに出す（ボタンの無い空白を見せない）
+$('result').addEventListener('scroll', () => {
+  if (!$('r-shares').classList.contains('on')) return;
+  const r = $('result');
+  if ($('end').getBoundingClientRect().top > r.getBoundingClientRect().top + r.clientHeight * .6) return;
+  for (const el of document.querySelectorAll('#end .rv')) if (el.id !== 'r-btns') el.classList.add('on');
+}, {passive: true});
+
 // 一杯：絵 → 名前 → 一言（声）→ 二つのボタン → 結び（声）→ おわり
 async function serve(cast, drink) {
   const c = data.casts[cast];
   const on = id => $(id).classList.add('on');
   const gap = ms => sleep(STILL ? 0 : ms);
   setScreen('result');
+  count('finish');
   await gap(700);
   parkCasts();
   on('r-head');
@@ -412,8 +439,7 @@ async function serve(cast, drink) {
   await gap(1100);
   on('r-name');
   await gap(800);
-  await say(cast, {text: drink.line, voice: drink.voice, face: null}, () => on('r-line'));
-  on('r-shares');
+  await say(cast, {text: drink.line, voice: drink.voice, face: null}, () => { on('r-line'); on('r-shares'); });
   $('share').focus({preventScroll: true});
   await gap(1400);
   // 結びの段へは自動で送らない（二つのボタンを押す前に一杯の絵が流れてしまうため）。下にしるしを出す
@@ -424,12 +450,18 @@ async function serve(cast, drink) {
   });
   on('r-end');
   await gap(500);
+  document.querySelector('.talk-label').classList.add('on');
+  on('r-guest');
+  await gap(900);
+  on('r-replyrow');
+  await gap(700);
+  on('r-store');
   on('r-btns');
-  on('r-status');
 }
 
 async function openDoor() {
   busy = true;
+  count('start');
   unlockAudio();
   for (const k of CASTS) loadVoice(k, data.casts[k].greet.voice);
   loadFrames();
@@ -495,6 +527,7 @@ async function boot() {
     return;
   }
   data = d;
+  count('open');
   for (const el of document.querySelectorAll('[data-ui]')) {
     const v = data.ui[el.dataset.ui];
     if (typeof v === 'string') el.textContent = v;
@@ -509,6 +542,7 @@ async function boot() {
     a.target = '_blank';
     a.rel = 'noopener';
     a.textContent = span.textContent;
+    a.addEventListener('click', () => count('store'));
     span.replaceWith(a);
   }
   for (const el of document.querySelectorAll('[data-name]')) el.textContent = data.casts[el.dataset.name].name;

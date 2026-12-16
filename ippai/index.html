@@ -468,8 +468,23 @@ a.status:hover { background: rgba(255, 201, 122, .12); }
   text-decoration: none;
   cursor: pointer;
 }
-.end-btns .first { border-color: rgba(255, 201, 122, .65); color: var(--lamp-bright); }
-.end .status { margin-top: 1.6rem; }
+.bridge { margin-top: 2rem; font-size: 1rem; line-height: 1.9; letter-spacing: .06em; color: var(--paper-dim); }
+.bridge span { display: block; }
+.bridge .strong { margin-top: .2rem; font-size: 1.12rem; letter-spacing: .04em; color: var(--paper); text-wrap: balance; }
+.bridge .s2 { margin-top: 0; white-space: nowrap; }
+.store-note span { display: block; }
+.talk { max-width: 21rem; margin: 1.6rem auto 0; text-align: left; }
+.talk-label { margin-bottom: .6rem; font-family: var(--gothic); font-size: .72rem; letter-spacing: .08em; text-align: center; color: var(--paper-dim); }
+.bubble { width: fit-content; padding: .7rem .95rem; border-radius: 14px; font-size: .95rem; line-height: 1.8; letter-spacing: .03em; line-break: strict; }
+.bubble.guest { max-width: 100%; letter-spacing: 0; word-break: keep-all; margin-left: auto; border: 1px solid rgba(245, 242, 234, .14); border-bottom-right-radius: 4px; background: rgba(90, 70, 120, .35); }
+.reply-row { display: flex; align-items: flex-start; gap: .6rem; margin-top: .8rem; }
+.reply-row img { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; object-fit: cover; object-position: 50% 30%; box-shadow: 0 0 0 1.5px var(--tone); }
+.bubble.reply { text-wrap: pretty; border: 1px solid color-mix(in srgb, var(--tone) 38%, transparent); border-top-left-radius: 4px; background: rgba(245, 242, 234, .09); }
+.store { margin-top: 1.8rem; }
+.store .status { display: grid; place-items: center; width: 100%; max-width: 21rem; min-height: 56px; margin: 0 auto; border: 0; background: linear-gradient(180deg, #FFDC98 0%, #F0B45E 100%); color: #2A1B12; font-size: 1.12rem; font-weight: 600; letter-spacing: .1em; box-shadow: 0 0 30px -6px rgba(255, 201, 122, .6); }
+.store a.status:hover { background: #FFE0A3; }
+.store-note { max-width: 19rem; margin: .8rem auto 0; font-family: var(--gothic); font-size: .72rem; line-height: 1.75; letter-spacing: .02em; color: var(--paper-dim); text-wrap: balance; }
+.end .end-btns { margin-top: 2.4rem; }
 .result .note { margin: 2.2rem auto 0; max-width: 22rem; }
 /* 下に続きがあるしるし（自動では送らない。おわりの段が見えたら消える） */
 .more {
@@ -622,13 +637,21 @@ a.status:hover { background: rgba(255, 201, 122, .12); }
       </div>
       <div class="end" id="end">
         <p class="close-line said rv" id="r-close"></p>
-        <p class="end-words rv" id="r-end" data-ui="end"></p>
+        <p class="bridge rv" id="r-end"><span data-ui="bridge_1"></span><span class="strong" data-ui="bridge_2"></span><span class="strong s2" data-ui="bridge_3"></span></p>
+        <div class="talk" id="r-talk">
+          <p class="talk-label rv" data-ui="talk_label"></p>
+          <p class="bubble guest rv" id="r-guest"></p>
+          <div class="reply-row rv" id="r-replyrow"><img id="r-face" alt=""><p class="bubble reply" id="r-reply"></p></div>
+        </div>
+        <div class="store rv" id="r-store">
+          <span class="status" id="r-status" data-ui="preopen"></span>
+          <p class="store-note"><span data-ui="store_note"></span><span data-ui="store_note_2"></span><span data-ui="store_note_3"></span></p>
+        </div>
         <div class="end-btns rv" id="r-btns">
           <button class="first" type="button" data-act="again" data-ui="again"></button>
           <button type="button" data-act="other" id="other"></button>
           <a href="../" data-ui="about"></a>
         </div>
-        <span class="status rv" id="r-status" data-ui="preopen"></span>
       </div>
       <p class="note" data-ui="note"></p>
     </div>
