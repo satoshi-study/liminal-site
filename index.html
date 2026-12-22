@@ -119,10 +119,10 @@ ul { list-style: none; }
 .door-words {
   position: absolute;
   left: 52.6%;
-  top: 51%;
+  top: 41.5%;
   transform: translate(-50%, -50%);
   writing-mode: vertical-rl;
-  font-size: 2.8cqh;
+  font-size: 2.6cqh;
   font-weight: 500;
   line-height: 2;
   letter-spacing: .22em;
@@ -130,7 +130,8 @@ ul { list-style: none; }
   text-shadow: 0 0 1.2em rgba(0, 0, 0, .9), 0 0 .3em rgba(0, 0, 0, .8);
 }
 .door-words span { display: block; }
-.door-words span + span { margin-top: 2.2em; }
+.door-words span + span { margin-top: 1em; }
+.door-words span + span + span { margin-top: 2em; }
 .veil {
   position: absolute;
   inset: 0;
@@ -150,6 +151,7 @@ ul { list-style: none; }
 }
 .door-foot .place { font-size: 1.05rem; letter-spacing: .12em; }
 .door-foot .what { color: var(--paper-dim); font-size: .9rem; }
+.door-foot .trial { color: var(--lamp-bright); font-size: .9rem; }
 .status {
   display: inline-block;
   margin-top: 1rem;
@@ -559,15 +561,16 @@ footer p { margin-top: .9rem; }
       <div class="lantern" aria-hidden="true"></div>
       <div class="door-ui">
         <div class="door-logo"><img src="img/logo.png" alt="Liminal" width="920" height="361"></div>
-        <h1 class="door-words"><span>知らない誰かが、</span><span>知っている人になる。</span></h1>
+        <h1 class="door-words"><span>一杯出すと、</span><span>酔った声で</span><span>返事をする。</span></h1>
       </div>
     </div>
     <div class="veil" aria-hidden="true"></div>
     <div class="door-foot">
       <p class="place">時の狭間にある cafe &amp; bar</p>
       <p class="what">AIキャストと会話するコンカフェ</p>
-      <a class="status" href="https://apps.apple.com/jp/app/apple-store/id6772052565?pt=128900036&amp;ct=site&amp;mt=8" target="_blank" rel="noopener">App Store で入手する</a>
-      <a class="status status-web" href="https://app.liminal-cafe.jp/?ref=site">ブラウザで入る（Web 版）</a>
+      <p class="trial">声のお試し 12月23日〜1月17日｜無料・1日5往復</p>
+      <a class="status" href="https://app.liminal-cafe.jp/?ref=site">ブラウザで声を聞く（Web 版）</a>
+      <a class="status status-web" href="https://apps.apple.com/jp/app/apple-store/id6772052565?pt=128900036&amp;ct=site&amp;mt=8" target="_blank" rel="noopener">iPhone アプリ（返事は文字）</a>
       <button class="cue" type="button">扉をひらく</button>
     </div>
   </div>
@@ -795,8 +798,8 @@ footer p { margin-top: .9rem; }
 
   <div class="last">
     <p>ふたりとも、<br>あなたの帰りを待っています。</p>
-    <a class="status" href="https://apps.apple.com/jp/app/apple-store/id6772052565?pt=128900036&amp;ct=site&amp;mt=8" target="_blank" rel="noopener">App Store で入手する</a>
-    <a class="status status-web" href="https://app.liminal-cafe.jp/?ref=site">ブラウザで入る（Web 版）</a>
+    <a class="status" href="https://app.liminal-cafe.jp/?ref=site">ブラウザで声を聞く（Web 版）</a>
+    <a class="status status-web" href="https://apps.apple.com/jp/app/apple-store/id6772052565?pt=128900036&amp;ct=site&amp;mt=8" target="_blank" rel="noopener">iPhone アプリ（返事は文字）</a>
   </div>
 
 </main>
