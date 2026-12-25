@@ -55,6 +55,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .starts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .starts .main-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 6px 10px; }
 .starts .face { flex: none; width: 44px; height: 44px; border-radius: 50%; background: 49% 44% / auto 175% no-repeat; }
+.entry .terms { text-align: center; text-wrap: balance; }
 .entry-error { padding: 12px 14px; border: 1px solid var(--lamp); border-radius: 12px; font-size: .88rem; }
 
 /* 会話（店の会話画面と同じ形：theme.dart・chat_screen.dart・chat_message_bubble.dart） */
@@ -134,7 +135,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
       <button class="main-btn" name="cast" value="saku"><span class="face" style="background-image:url(img/saku_0.jpg)"></span>朔と話す</button>
     </div>
     <div class="entry-error" id="entry-error" role="alert" hidden></div>
-    <p class="note">18歳以上の方向けです。はじめると、<a href="https://support.liminal-cafe.jp/terms.html" target="_blank" rel="noopener">利用規約</a>と<a href="https://support.liminal-cafe.jp/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したことになります。書いた文は、返事を作るために米国の Anthropic 社へ送られます。運営者は会話の文を保存しません。実際の飲み物は出ません。お酒は二十歳になってから。</p>
+    <p class="note terms">はじめると、<a href="https://support.liminal-cafe.jp/terms.html" target="_blank" rel="noopener">利用規約</a>と<a href="https://support.liminal-cafe.jp/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したことになります。</p>
   </form>
 
   <section class="talk" id="talk" hidden>
