@@ -123,6 +123,7 @@ function draw() {
   $('go').disabled = busy || !$('text').value.trim();
   $('text').readOnly = busy;   // 送れなかった文を戻すので、待つ間は書き足させない（キーボードは閉じない）
   $('hints').hidden = s.turn > 0 || busy;
+  $('log').scrollTop = $('log').scrollHeight;   // 下のボタンが出入りして会話欄の高さが変わっても、最後の文を隠さない
 }
 
 $('entry').addEventListener('submit', async e => {
