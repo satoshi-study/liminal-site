@@ -119,7 +119,7 @@ function draw() {
   const max = MAX_CUPS[s.cast];
   $('pour').hidden = s.crisis || s.turn === 0 || s.left === 0;
   $('pour').disabled = busy || s.cups >= max;
-  $('pour').innerHTML = GLASS + (s.cups >= max ? `${max}杯出しました` : s.cups ? 'もう一杯おごる' : `${NAME[s.cast]}に一杯おごる`);
+  $('pour').innerHTML = GLASS + (s.cups >= max ? `${max}杯出しました` : s.cups ? 'もう一杯出す（無料）' : `${NAME[s.cast]}に一杯出す（無料）`);
   $('go').disabled = busy || !$('text').value.trim();
   $('text').readOnly = busy;   // 送れなかった文を戻すので、待つ間は書き足させない（キーボードは閉じない）
   $('hints').hidden = s.turn > 0 || busy;
@@ -186,7 +186,7 @@ $('pour').addEventListener('click', () => {
   if (busy || s.cups >= MAX_CUPS[s.cast]) return;
   s.cups += 1;
   count('pour');
-  add('sys', `${NAME[s.cast]}に一杯おごりました（${s.cups}杯目）`);
+  add('sys', `${NAME[s.cast]}に一杯出しました（${s.cups}杯目）`);
   const take = Math.random() < .5 ? 0 : 1;
   mark(add('msg cast', SERVED[s.cast][s.cups - 1][take]), s.cups);
   $('swell').classList.remove('go');
