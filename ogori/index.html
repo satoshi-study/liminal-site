@@ -111,11 +111,9 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .send button { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: none; color: var(--paper); }
 .send button svg { width: 24px; height: 24px; }
 .send button:disabled { color: var(--mute); opacity: .6; cursor: default; }
-.foot .note { padding: 0 8px; }
 .talk.done .stage, .talk.typing .stage { height: 30%; }
 .talk.typing .stage::after { height: 20px; }
-.talk.typing .foot .note { display: none; }
-@media (max-height: 520px) { .stage { height: 30%; min-height: 90px; } .foot .note { display: none; } }
+@media (max-height: 520px) { .stage { height: 30%; min-height: 90px; } }
 @media (prefers-reduced-motion: reduce) { .msg, .glasses svg, .stage .swell.go, .wait::after { animation: none !important; } }
 </style>
 </head>
@@ -160,7 +158,6 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
         <textarea id="text" maxlength="200" rows="1" placeholder="……" aria-label="話しかける（200字まで）" enterkeyhint="send"></textarea>
         <button id="go" aria-label="送る"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 20.85 12.92a1 1 0 0 0 0-1.84L3.4 3.6a.99.99 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg></button>
       </form>
-      <p class="note">名前や連絡先は書かないでください。</p>
     </div>
   </section>
 </main>
