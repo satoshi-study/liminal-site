@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIの店員に、一杯おごってみる｜Liminal</title>
+<meta name="description" content="登録なしで、AIキャストの凪か朔に一杯おごって、6往復だけ話せます。飲ませるほど、別の人になっていきます。">
+<meta name="theme-color" content="#0F0F24">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://liminal-cafe.jp/ogori/">
+<link rel="icon" href="../img/icon-180.png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Liminal">
+<meta property="og:title" content="AIの店員に、一杯おごってみる｜Liminal">
+<meta property="og:description" content="登録なしで、6往復。飲ませるほど、別の人になっていきます。">
+<meta property="og:url" content="https://liminal-cafe.jp/ogori/">
+<meta property="og:image" content="https://liminal-cafe.jp/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --night: #1A1B3A; --deep: #0F0F24; --paper: #F5F2EA; --dim: #BDB7C6; --lamp: #FFC97A; --lamp-hi: #FFD78A;
+  --tone: var(--lamp);
+  --mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --gothic: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+[data-cast="nagi"] { --tone: #B9A6E8; }
+[data-cast="saku"] { --tone: #F0A35E; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #050506; color: var(--paper); font-family: var(--gothic); line-height: 1.75; overflow-wrap: anywhere; }
+h1, h2, p { margin: 0; font-weight: 500; }
+img { display: block; width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--lamp-hi); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.app { max-width: 480px; min-height: 100vh; min-height: 100svh; margin: 0 auto; background: linear-gradient(var(--night), var(--deep)); }
+.note { font-size: .75rem; line-height: 1.7; color: var(--dim); }
+.main-btn { display: block; width: 100%; padding: .85rem 1rem; border: 0; border-radius: 999px; background: var(--lamp); color: #241a10; font-weight: 700; text-align: center; text-decoration: none; }
+.main-btn:disabled { opacity: .4; cursor: default; }
+.text-btn { padding: .6rem; border: 0; background: none; color: var(--dim); font-size: .85rem; text-decoration: underline; }
+
+/* 入口 */
+.entry { padding: calc(28px + env(safe-area-inset-top)) 20px 32px; display: grid; gap: 20px; }
+.entry .logo { width: 170px; margin: 0 auto; }
+.entry h1 { font-family: var(--mincho); font-size: 1.65rem; line-height: 1.55; text-align: center; text-wrap: balance; }
+.entry .lead { text-align: center; font-size: .95rem; text-wrap: balance; }
+.casts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.casts legend { width: 100%; padding: 0 0 8px; text-align: center; font-size: .85rem; color: var(--dim); }
+.casts label { position: relative; display: block; border-radius: 14px; overflow: hidden; border: 2px solid rgba(245,242,234,.16); cursor: pointer; }
+.casts input { position: absolute; opacity: 0; }
+.casts img { height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 48% 50%; }
+.casts label:has(:checked) { border-color: var(--lamp); }
+.casts label:has(:focus-visible) { outline: 2px solid var(--lamp-hi); outline-offset: 3px; }
+.casts span { display: block; padding: .5rem .6rem .6rem; font-size: .8rem; line-height: 1.5; color: var(--dim); }
+.casts b { display: block; font-family: var(--mincho); font-size: 1.15rem; color: var(--paper); }
+
+.entry-error { padding: 12px 14px; border: 1px solid var(--lamp); border-radius: 12px; font-size: .88rem; }
+
+/* 会話 */
+.talk { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.stage { position: relative; flex: none; height: 36%; min-height: 130px; overflow: hidden; background: #0a0a18; }
+.stage img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 42%; opacity: 0; transition: opacity 1.2s ease; transform-origin: 50% 90%; }
+.stage img.on { opacity: 1; }
+.stage[data-look="2"] img { animation: sway 7s ease-in-out infinite; }
+.stage[data-look="3"] img { animation: sway 5s ease-in-out infinite; --a: 1.8deg; }
+@keyframes sway { 0%, 100% { transform: scale(1.08) rotate(calc(-1 * var(--a, 1deg))); } 50% { transform: scale(1.08) rotate(var(--a, 1deg)); } }
+.bar { position: absolute; left: 12px; right: 12px; top: calc(10px + env(safe-area-inset-top)); display: flex; justify-content: space-between; gap: 8px; }
+.pill { padding: .15rem .75rem; border-radius: 999px; background: rgba(10,10,25,.68); font-size: .78rem; }
+.talk.done .stage { height: 22%; min-height: 110px; }
+.glasses { position: absolute; left: 12px; bottom: 8px; display: flex; gap: 4px; }
+.glasses svg { width: 24px; height: 34px; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
+.log { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 14px 8px; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+.msg { max-width: 86%; padding: .6rem .9rem; border-radius: 16px; font-size: .95rem; white-space: pre-wrap; }
+.msg.cast { align-self: flex-start; background: rgba(245,242,234,.1); border-left: 3px solid var(--tone); border-radius: 4px 16px 16px 4px; }
+.msg.me { align-self: flex-end; background: #3b3d74; border-bottom-right-radius: 4px; }
+.sys { align-self: center; font-size: .78rem; color: var(--lamp-hi); text-align: center; }
+.wait::after { content: "……"; animation: blink 1.2s infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.ends { align-self: stretch; margin-top: 6px; padding: 18px 16px; border-radius: 16px; background: rgba(10,10,25,.55); display: grid; gap: 12px; }
+.ends h2 { font-family: var(--mincho); font-size: 1.3rem; text-align: center; }
+.ends p { font-size: .9rem; }
+.ends .note { font-size: .75rem; }
+.foot { flex: none; padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--deep); display: grid; gap: 8px; }
+.pour { padding: .55rem 1rem; border: 1px solid var(--lamp); border-radius: 999px; background: rgba(255,201,122,.14); color: var(--lamp-hi); font-weight: 700; }
+.pour:disabled { opacity: .45; cursor: default; }
+.hints { display: flex; flex-wrap: wrap; gap: 6px; }
+.hints button { padding: .35rem .8rem; border: 1px solid rgba(245,242,234,.3); border-radius: 999px; background: none; font-size: .82rem; }
+.send { display: flex; gap: 8px; }
+.send textarea { flex: 1; min-width: 0; height: 46px; padding: .6rem .9rem; border: 1px solid rgba(245,242,234,.3); border-radius: 14px; background: rgba(245,242,234,.08); color: var(--paper); font: inherit; font-size: 16px; line-height: 1.5; resize: none; }
+.send textarea::placeholder { color: var(--dim); }
+.send button { flex: none; padding: 0 1.1rem; border: 0; border-radius: 14px; background: var(--lamp); color: #241a10; font-weight: 700; }
+.send button:disabled { opacity: .4; }
+@media (max-height: 520px) { .stage { height: 24%; min-height: 90px; } .foot .note { display: none; } }
+@media (prefers-reduced-motion: reduce) { .stage img { animation: none !important; transition: none; } .wait::after { animation: none; } }
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <form class="entry" id="entry">
+    <img class="logo" src="img/logo.webp" alt="Liminal">
+    <h1>AIの店員に、<br>一杯おごってみませんか。</h1>
+    <p class="lead">登録なしで、6往復。<br>飲ませるほど、別の人になっていきます。</p>
+    <fieldset class="casts">
+      <legend>どちらと話しますか</legend>
+      <label><input type="radio" name="cast" value="nagi" required><img src="img/nagi_0.jpg" alt="" width="900" height="769"><span><b>凪</b>3杯まで。3杯目で、自分を「凪さん」と呼び始める。</span></label>
+      <label><input type="radio" name="cast" value="saku"><img src="img/saku_0.jpg" alt="" width="900" height="769"><span><b>朔</b>5杯まで。5杯目で、何かになりきる。</span></label>
+    </fieldset>
+    <button class="main-btn" id="begin">18歳以上です。同意してはじめる</button>
+    <div class="entry-error" id="entry-error" role="alert" hidden></div>
+    <p class="note">はじめると、<a href="https://support.liminal-cafe.jp/terms.html" target="_blank" rel="noopener">利用規約</a>と<a href="https://support.liminal-cafe.jp/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したことになります。書いた文は、返事を作るために米国の Anthropic 社へ送られます。運営者は会話の文を保存しません。</p>
+    <p class="note">凪と朔は AI のキャストです。返事は AI がその場で作ります。実際の飲み物は出ません。お酒は二十歳になってから。</p>
+  </form>
+
+  <section class="talk" id="talk" hidden>
+    <div class="stage" id="stage" data-look="0">
+      <div class="bar"><span class="pill" id="who"></span><span class="pill" id="left"></span></div>
+      <div class="glasses" id="glasses" role="img" aria-label="まだ出していません"></div>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="foot" id="foot">
+      <button class="pour" id="pour" type="button" hidden></button>
+      <div class="hints" id="hints"></div>
+      <form class="send" id="send">
+        <textarea id="text" maxlength="200" rows="1" placeholder="話しかける（200字まで）" aria-label="話しかける" enterkeyhint="send"></textarea>
+        <button id="go">送る</button>
+      </form>
+      <p class="note">名前や連絡先は書かないでください。</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
