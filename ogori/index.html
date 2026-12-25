@@ -42,24 +42,19 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .main-btn:disabled { opacity: .4; cursor: default; }
 .text-btn { padding: .6rem; border: 0; background: none; color: var(--dim); font-size: .85rem; text-decoration: underline; }
 
-/* 入口 */
-.entry { padding: calc(28px + env(safe-area-inset-top)) 20px 32px; display: grid; gap: 20px; }
-.entry .logo { width: 170px; margin: 0 auto; }
-.entry h1 { font-family: var(--mincho); font-size: 1.65rem; line-height: 1.55; text-align: center; text-wrap: balance; }
-.entry .lead { text-align: center; font-size: .95rem; text-wrap: balance; }
-.casts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border: 0; margin: 0; padding: 0; min-width: 0; }
-.casts legend { width: 100%; padding: 0 0 8px; text-align: center; font-size: .85rem; color: var(--dim); }
-.casts label { position: relative; display: block; border-radius: 14px; overflow: hidden; border: 2px solid rgba(245,242,234,.16); cursor: pointer; }
-.casts input { position: absolute; opacity: 0; }
-.casts .live { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #0a0a18; }
-.casts .live img { object-position: 48% 50%; }
-.casts iframe { pointer-events: none; }
-.casts label:has(:checked) { border-color: var(--lamp); }
-.casts label:has(:focus-visible) { outline: 2px solid var(--lamp-hi); outline-offset: 3px; }
-.casts span { display: block; padding: .5rem .6rem .6rem; font-size: .8rem; line-height: 1.5; color: var(--dim); }
-.casts b { display: block; font-family: var(--mincho); font-size: 1.15rem; color: var(--paper); }
-
-.entry .sound-note { margin-top: -8px; text-align: center; }
+/* 入口：凪が先に話しかけている。絵かボタンを押すと、そのまま始まる */
+.entry { padding: calc(14px + env(safe-area-inset-top)) 20px 28px; display: grid; gap: 12px; }
+.entry .logo { width: 104px; margin: 0 auto; }
+.entry h1 { font-family: var(--mincho); font-size: 1.5rem; line-height: 1.4; text-align: center; }
+.entry .lead { text-align: center; font-size: .88rem; line-height: 1.6; text-wrap: balance; }
+.door { position: relative; height: clamp(230px, 46vh, 390px); height: clamp(230px, 46svh, 390px); cursor: pointer; }
+.door .live { inset: 0 0 28px; border-radius: 16px; overflow: hidden; background: #0a0a18; }   /* 吹き出しを下へはみ出させ、口元を隠さない */
+.door iframe { pointer-events: none; }
+.door .when { position: absolute; z-index: 1; top: 10px; left: 10px; padding: 2px 10px; border-radius: 999px; background: rgba(15,15,36,.72); font-size: .75rem; color: var(--lamp-hi); }
+.door .line { position: absolute; z-index: 1; left: 10px; right: 10px; bottom: 0; padding: 7px 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 14px 14px 14px 4px; background: #2b2c5c; font-family: var(--serif); font-size: 14.5px; line-height: 1.5; letter-spacing: .5px; white-space: pre-line; }
+.starts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.starts .main-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 6px 10px; }
+.starts .face { flex: none; width: 44px; height: 44px; border-radius: 50%; background: 49% 44% / auto 175% no-repeat; }
 .entry-error { padding: 12px 14px; border: 1px solid var(--lamp); border-radius: 12px; font-size: .88rem; }
 
 /* 会話（店の会話画面と同じ形：theme.dart・chat_screen.dart・chat_message_bubble.dart） */
@@ -70,6 +65,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .bar .left { justify-self: end; font-size: 13px; color: var(--dim); }
 .sound { justify-self: start; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px 0 0; border: 0; background: none; font-size: 13px; color: var(--dim); }
 .sound svg { width: 20px; height: 20px; }
+.sound[aria-pressed="false"] { color: var(--lamp-hi); }
 .sound[aria-pressed="false"] .wave { display: none; }
 .sound[aria-pressed="true"] .off { display: none; }
 .stage { position: relative; flex: none; height: 44%; max-height: min(88vw, 422px); min-height: 130px; overflow: hidden; background: #0a0a18; transition: height .25s ease; }
@@ -127,24 +123,26 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 <main class="app" id="app">
   <form class="entry" id="entry">
     <img class="logo" src="img/logo.webp" alt="Liminal">
-    <h1>AIの店員に、<br>一杯出してみませんか。</h1>
-    <p class="lead">無料・登録なしで、6往復。<br>飲ませるほど、別の人になっていきます。</p>
-    <fieldset class="casts">
-      <legend>どちらと話しますか</legend>
-      <label><input type="radio" name="cast" value="nagi" required><div class="live" data-live="nagi"><img src="img/nagi_0.jpg" alt="" width="900" height="769"></div><span><b>凪</b>3杯まで。3杯目で、自分を「凪さん」と呼び始める。</span></label>
-      <label><input type="radio" name="cast" value="saku"><div class="live" data-live="saku"><img src="img/saku_0.jpg" alt="" width="900" height="769"></div><span><b>朔</b>5杯まで。5杯目で、何かになりきる。</span></label>
-    </fieldset>
-    <button class="main-btn" id="begin">18歳以上です。同意してはじめる</button>
-    <p class="note sound-note">はじめると、声が出ます。会話の画面の左上で消せます。</p>
+    <h1>登録なしで、いま話せます。</h1>
+    <p class="lead">6往復まで無料。返事は、AIがその場で考えます。<br>一杯出すと、だんだん別の人になります。</p>
+    <div class="door" id="door">
+      <div class="live" id="door-live"><img src="img/nagi_0.jpg" alt="カウンターの向こうの凪" width="900" height="769"></div>
+      <span class="when" id="door-when">いつもの凪</span>
+      <p class="line" id="door-line">いらっしゃい。……初めてだよね？
+ゆっくりしてって</p>
+    </div>
+    <div class="starts">
+      <button class="main-btn" name="cast" value="nagi"><span class="face" style="background-image:url(img/nagi_0.jpg)"></span>凪と話す</button>
+      <button class="main-btn" name="cast" value="saku"><span class="face" style="background-image:url(img/saku_0.jpg)"></span>朔と話す</button>
+    </div>
     <div class="entry-error" id="entry-error" role="alert" hidden></div>
-    <p class="note">はじめると、<a href="https://support.liminal-cafe.jp/terms.html" target="_blank" rel="noopener">利用規約</a>と<a href="https://support.liminal-cafe.jp/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したことになります。書いた文は、返事を作るために米国の Anthropic 社へ送られます。運営者は会話の文を保存しません。</p>
-    <p class="note">凪と朔は AI のキャストです。返事は AI がその場で作ります。実際の飲み物は出ません。お酒は二十歳になってから。</p>
+    <p class="note">18歳以上の方向けです。はじめると、<a href="https://support.liminal-cafe.jp/terms.html" target="_blank" rel="noopener">利用規約</a>と<a href="https://support.liminal-cafe.jp/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したことになります。書いた文は、返事を作るために米国の Anthropic 社へ送られます。運営者は会話の文を保存しません。実際の飲み物は出ません。お酒は二十歳になってから。</p>
   </form>
 
   <section class="talk" id="talk" hidden>
     <div class="bar">
-      <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="声を出す">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg><span>声</span>
+      <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="声を出す">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg><span id="sound-text">声を出す</span>
       </button>
       <p class="who"><span id="who"></span><small>AIキャスト</small></p>
       <span class="left" id="left"></span>
@@ -166,6 +164,6 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
     </div>
   </section>
 </main>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>

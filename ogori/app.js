@@ -1,7 +1,7 @@
 // ログインなしのお試し：入口 → 会話 6 往復 → 登録の案内
 import {MAX_CUPS, apiBase, errorText, isInAppBrowser, lookFor, sourceOf, voiceTrialOpen} from './logic.js';
 import {HELLO, SERVED, servedFile, smiles} from './lines.js';
-import * as voice from './voice.js';
+import * as voice from './voice.js?v=2';
 
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -70,12 +70,41 @@ addEventListener('message', e => {
   live.ready = true;
   live.box.classList.add('on');
   if (live.stage) tell(live, 'drunk', {stage: live.stage});
-  if (live.after) { live.after(); live.after = null; }
 });
-const showEntryLives = () => document.querySelectorAll('[data-live]').forEach(box => mountLive(box, box.dataset.live));
-showEntryLives();
+/** 見た目の段を替える（動く絵と、動かない端末の静止画の両方） */
+function setLook(live, look) {
+  if (!live || live.stage === look) return;
+  live.stage = look;
+  live.box.querySelector('img').src = `img/${live.cast}_${look}.jpg`;
+  tell(live, 'drunk', {stage: look});
+}
 
-let me = null;   // 会話の画面の立ち絵
+// ── 入口：いつもの凪と 3 杯目の凪が、かわるがわる話しかける（台詞は店の録音と同じ文）
+const DOOR = [
+  {look: 0, when: 'いつもの凪', line: HELLO.nagi},
+  {look: 3, when: '3杯目の凪', line: SERVED.nagi[2][1]},
+];
+let doorTimer = 0;
+function openDoor() {
+  const live = mountLive($('door-live'), 'nagi');
+  let i = 0;
+  const show = () => {
+    const d = DOOR[i];
+    setLook(live, d.look);
+    $('door-when').textContent = d.when;
+    $('door-line').textContent = d.line.replace('　', '\n');
+  };
+  show();
+  doorTimer = setInterval(() => { i = 1 - i; show(); }, 5000);
+}
+function closeDoor() {
+  clearInterval(doorTimer);
+  clearLives();
+  $('door-live').querySelector('img').src = 'img/nagi_0.jpg';
+}
+openDoor();
+
+let me = null;   // 会話の画面の立ち絵。声は最初は切（電車や人前でも押せるように）
 const say = file => voice.play(`${s.cast}/${file}`, env => tell(me, 'voice', {env}));
 
 // ── 文字を打っている間は、立ち絵を小さくして入力欄をキーボードの上に置く
@@ -107,11 +136,7 @@ function mark(bubble, cups) {   // 酔って話した返事の右上の印（店
 }
 function draw() {
   const look = s.crisis ? 0 : lookFor(s.cast, s.cups);
-  if (me && me.stage !== look) {
-    me.stage = look;
-    me.box.querySelector('img').src = `img/${s.cast}_${look}.jpg`;
-    tell(me, 'drunk', {stage: look});
-  }
+  setLook(me, look);
   $('left').textContent = `あと${s.left}回`;
   while ($('glasses').children.length > s.cups) $('glasses').lastChild.remove();
   while ($('glasses').children.length < s.cups) $('glasses').insertAdjacentHTML('beforeend', GLASS);
@@ -126,18 +151,20 @@ function draw() {
   $('log').scrollTop = $('log').scrollHeight;   // 下のボタンが出入りして会話欄の高さが変わっても、最後の文を隠さない
 }
 
+const starts = $('entry').querySelectorAll('[name="cast"]');
+const lockStarts = off => starts.forEach(b => { b.disabled = off; });
+$('door').addEventListener('click', () => { if (!busy) starts[0].click(); });   // 絵は凪なので、凪と始まる
+
 $('entry').addEventListener('submit', async e => {
   e.preventDefault();
   if (busy) return;
   busy = true;
-  $('begin').disabled = true;
+  const cast = e.submitter && e.submitter.value === 'saku' ? 'saku' : 'nagi';
+  lockStarts(true);
   $('entry-error').hidden = true;
-  const cast = new FormData(e.target).get('cast');
-  voice.unlock();
-  voice.load(`${cast}/enter_first`);
   const r = await call('start', {cast, consent: true});
   busy = false;
-  $('begin').disabled = false;
+  lockStarts(false);
   if (r.error) {
     const shut = r.error === 'full' || r.error === 'ip_limit';
     $('entry-error').textContent = shut ? errorText(r.error) : 'つながりませんでした。もう一度押してください。';
@@ -154,7 +181,7 @@ $('entry').addEventListener('submit', async e => {
   s = {id: r.id, cast, turn: 0, left: r.rounds_left, cups: 0, crisis: false};
   $('app').dataset.cast = cast;
   $('who').textContent = NAME[cast];
-  clearLives();
+  closeDoor();
   $('live').innerHTML = `<img src="img/${cast}_0.jpg" alt="${NAME[cast]}">`;
   me = mountLive($('live'), cast);
   $('log').replaceChildren();
@@ -166,13 +193,6 @@ $('entry').addEventListener('submit', async e => {
   add('msg cast', r.greeting);
   draw();
   fit();
-  // 動き出すのを少しだけ待ってから声を出す（口の動きを合わせるため）。文が録音と違うときは黙る
-  if (r.greeting === HELLO[cast]) {
-    let said = false;
-    const hello = () => { if (!said && s && s.id === r.id && s.turn === 0 && !busy) { said = true; say('enter_first'); } };
-    me.after = hello;
-    setTimeout(hello, 2500);
-  }
 });
 
 for (const h of HINTS) {
@@ -194,7 +214,6 @@ $('pour').addEventListener('click', () => {
   void $('swell').offsetWidth;
   $('swell').classList.add('go');
   draw();
-  voice.unlock();
   say(servedFile(s.cups, take));
 });
 
@@ -208,8 +227,13 @@ $('text').addEventListener('blur', () => setTimeout(fit, 100));
 $('sound').addEventListener('click', () => {
   const next = $('sound').getAttribute('aria-pressed') !== 'true';
   $('sound').setAttribute('aria-pressed', String(next));
-  if (next) voice.unlock(); else tell(me, 'hush');
+  $('sound-text').textContent = next ? '声' : '声を出す';
   voice.setOn(next);
+  if (!next) { tell(me, 'hush'); return; }
+  voice.unlock();
+  // まだ何も始まっていなければ、最初の一言をいま声にする（文が録音と違うときは黙る）
+  const first = $('log').querySelectorAll('.msg');
+  if (s && s.turn === 0 && !busy && first.length === 1 && first[0].textContent === HELLO[s.cast]) say('enter_first');
 });
 $('text').addEventListener('keydown', e => {
   // 変換の確定の Enter では送らない（Safari は isComposing が偽になるので 229 も見る）
@@ -285,7 +309,7 @@ function finish(error) {
     clearLives();
     $('glasses').replaceChildren();
     me = s = null;
-    showEntryLives();
+    openDoor();
   });
   $('log').append(box);
   // 最後の返事が読める位置に止める

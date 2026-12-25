@@ -1,7 +1,7 @@
-// 録音した声。押した瞬間に unlock() しておくと、返事を待った後でも鳴らせる（iPhone の決まり）
+// 録音した声。最初は切。声のボタンを押した瞬間に unlock() しておくと、後からでも鳴らせる（iPhone の決まり）
 import {envelope} from './lines.js';
 
-let ctx = null, on = true, source = null, turn = 0;
+let ctx = null, on = false, source = null, turn = 0;
 const files = new Map();
 
 export function unlock() {
